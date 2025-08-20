@@ -254,10 +254,8 @@ export const initializeDefaultApiKeys = () => {
     
     // Считываем DeepSeek API ключ из env при наличии (никаких хардкодов)
     const deepseekKey = (
-      (typeof import.meta !== 'undefined' ? (import.meta as any).env?.VITE_DEEPSEEK_API_KEY : undefined) ||
-      (typeof process !== 'undefined' ? (process as any).env?.VITE_DEEPSEEK_API_KEY : undefined) ||
-      ''
-    );
+      typeof import.meta !== 'undefined' ? (import.meta as any).env?.VITE_DEEPSEEK_API_KEY : ''
+    ) || '';
     
     // Простая и надежная установка ключа
     try {

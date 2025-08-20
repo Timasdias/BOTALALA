@@ -3,9 +3,7 @@ import { useChat } from './useChatContext';
 import { Message } from '../types';
 
 const getDeepseekApiKey = (): string => {
-  const fromEnv = (typeof import.meta !== 'undefined' ? (import.meta as any).env?.VITE_DEEPSEEK_API_KEY : undefined)
-    || (typeof process !== 'undefined' ? (process as any).env?.VITE_DEEPSEEK_API_KEY : undefined)
-    || '';
+  const fromEnv = (typeof import.meta !== 'undefined' ? (import.meta as any).env?.VITE_DEEPSEEK_API_KEY : '') || '';
   if (typeof window !== 'undefined') {
     try {
       const saved = window.localStorage.getItem('ai-chat-bot-api-keys');
